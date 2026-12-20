@@ -296,25 +296,20 @@ html[data-theme="dark"] .fr-t{color:#A9BD9B}
 <body>
 <div class="app">
 
-    <div class="card">
-        <h2>🗺️ 世界地圖<button id="homeBtn" class="tbtn" type="button">🌳 亞馬遜</button><button id="themeBtn" class="tbtn" type="button" style="margin-left:0">🌗 自動</button></h2>
-        <div class="map-wrap" id="mapWrap">
-            <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="世界地圖"></svg>
-            <div class="zoom">
-                <button id="zIn" aria-label="放大">＋</button>
-                <button id="zOut" aria-label="縮小">－</button>
-                <button id="zReset" aria-label="回到全圖" style="font-size:22px">⟲</button>
-            </div>
-            <div class="map-msg" id="mapMsg"></div>
+    <div class="card" id="fateCard">
+        <h2>🎲 機會命運<button id="fateEditBtn" class="tbtn" type="button">✍ 編輯選項</button></h2>
+        <div class="fate-stage">
+            <div class="fate-ptr"></div>
+            <div class="fate-wheel" id="fateWheel"><svg id="fateSvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
         </div>
-        <div class="legend">
-            <span><i></i>&nbsp;國際換日線</span>&nbsp;
-            <span><i class="m"></i>&nbsp;此刻午夜線</span>&nbsp;
-            <span><b></b>&nbsp;此刻的夜晚</span>
+        <button id="fateSpin" class="roll" type="button">🎲&nbsp;...&nbsp;&nbsp;翻&nbsp;？&nbsp;轉&nbsp;！&nbsp;命&nbsp;？&nbsp;運&nbsp;！&nbsp;...&nbsp;</button>
+        <div class="fate-result" id="fateResult" aria-live="polite">按下「翻轉命運」，看看今天抽到什麼？！🍀</div>
+        <div id="fateEditor" class="hidden">
+            <div class="fate-bar"><span id="fateCount"></span></div>
+            <div id="fateList"></div>
+            <div class="fe-act"><button id="fateAdd" class="mini" type="button">＋ 新增選項</button><button id="fateReset" class="mini" type="button">↺ 還原預設</button></div>
         </div>
-        <button id="rollBtn" class="roll" type="button"><span class="dice">🎲</span>&nbsp;&nbsp;&nbsp;隨機傳送，帶我去地球的某個角落&nbsp;&nbsp;&nbsp;🎲</button>
-        <div class="chips" id="chips"></div>
-        <div class="chip-tip">👆 長按城市可拖曳排序，左右滑動看更多</div>
+        <div id="fateHist"></div>
     </div>
 
     <div class="card" id="footCard">
@@ -340,20 +335,25 @@ html[data-theme="dark"] .fr-t{color:#A9BD9B}
         <div class="chip-tip" style="text-align:center">地圖上的「綠點」代表您的足跡，點一下就能回顧；資料存在這台裝置的瀏覽器裡，記得偶爾匯出備份。</div>
     </div>
 
-    <div class="card" id="fateCard">
-        <h2>🎲 機會命運<button id="fateEditBtn" class="tbtn" type="button">✍ 編輯選項</button></h2>
-        <div class="fate-stage">
-            <div class="fate-ptr"></div>
-            <div class="fate-wheel" id="fateWheel"><svg id="fateSvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+    <div class="card">
+        <h2>🗺️ 世界地圖<button id="homeBtn" class="tbtn" type="button">🌳 亞馬遜</button><button id="themeBtn" class="tbtn" type="button" style="margin-left:0">🌗 自動</button></h2>
+        <div class="map-wrap" id="mapWrap">
+            <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-label="世界地圖"></svg>
+            <div class="zoom">
+                <button id="zIn" aria-label="放大">＋</button>
+                <button id="zOut" aria-label="縮小">－</button>
+                <button id="zReset" aria-label="回到全圖" style="font-size:22px">⟲</button>
+            </div>
+            <div class="map-msg" id="mapMsg"></div>
         </div>
-        <button id="fateSpin" class="roll" type="button">🎲&nbsp;...&nbsp;&nbsp;翻&nbsp;？&nbsp;轉&nbsp;！&nbsp;命&nbsp;？&nbsp;運&nbsp;！&nbsp;...&nbsp;</button>
-        <div class="fate-result" id="fateResult" aria-live="polite">按下「翻轉命運」，看看今天抽到什麼？！🍀</div>
-        <div id="fateEditor" class="hidden">
-            <div class="fate-bar"><span id="fateCount"></span></div>
-            <div id="fateList"></div>
-            <div class="fe-act"><button id="fateAdd" class="mini" type="button">＋ 新增選項</button><button id="fateReset" class="mini" type="button">↺ 還原預設</button></div>
+        <div class="legend">
+            <span><i></i>&nbsp;國際換日線</span>&nbsp;
+            <span><i class="m"></i>&nbsp;此刻午夜線</span>&nbsp;
+            <span><b></b>&nbsp;此刻的夜晚</span>
         </div>
-        <div id="fateHist"></div>
+        <button id="rollBtn" class="roll" type="button"><span class="dice">🎲</span>&nbsp;&nbsp;&nbsp;隨機傳送，帶我去地球的某個角落&nbsp;&nbsp;&nbsp;🎲</button>
+        <div class="chips" id="chips"></div>
+        <div class="chip-tip">👆 長按城市可拖曳排序，左右滑動看更多</div>
     </div>
 
     <div class="card hidden" id="boxCard">
